@@ -2,8 +2,6 @@
 <html>
 
 <head>
- 
-    <head>
 
     <meta charset="UTF-8">
 
@@ -25,40 +23,78 @@
 
 <body>
 
-<nav>
+<nav class="main-nav">
 
-<div class="logo">
+    <div class="logo">
 
-    <img
-        src="{{url_for('static', filename='images/logo.jpg')}}"
-        alt="logo">
+        <img
+            src="{{ url_for('static', filename='images/logo.jpg') }}"
+            alt="Skyview Travels Logo">
 
-    <span>
-        Skyview Travels <br>
-        <small>of India</small>
-    </span>
+        <span>
+            Skyview Travels<br>
+            <small>of India</small>
+        </span>
 
-</div>
+    </div>
 
-    <ul>
+    <div class="nav-links">
 
-        <li><a href="/">Home</a></li>
+        <ul class="priority-links">
 
-        <li><a href="/umrah">Umrah</a></li>
+            <li>
+                <a href="{{ url_for('home') }}">Home</a>
+            </li>
 
-        <li><a href="/hajj">Hajj</a></li>
+            <li>
+                <a href="{{ url_for('umrah') }}">Umrah</a>
+            </li>
 
-        <li><a href="/holidays">Holidays</a></li>
+            <li>
+                <a href="{{ url_for('hajj') }}">Hajj</a>
+            </li>
 
-        <li><a href="/ziyarats">Ziyarats</a></li>
+            <li>
+                <a href="{{ url_for('book') }}">Book Now</a>
+            </li>
 
-        <li><a href="/services">Services</a></li>
+        </ul>
 
-        <li><a href="/contact">Contact</a></li>
+        <div class="nav-overflow">
 
-        <li><a href="/book">Book Now</a></li>
+            <button
+                type="button"
+                class="nav-overflow-toggle"
+                aria-label="More navigation links"
+                aria-expanded="false">
 
-    </ul>
+                <i class="fas fa-chevron-down"></i>
+
+            </button>
+
+            <ul class="overflow-menu">
+
+                <li class="optional-nav-link">
+                    <a href="{{ url_for('ziyarats') }}">Ziyarats</a>
+                </li>
+
+                <li class="optional-nav-link">
+                    <a href="{{ url_for('holidays') }}">Holidays</a>
+                </li>
+
+                <li class="optional-nav-link">
+                    <a href="{{ url_for('services') }}">Services</a>
+                </li>
+
+                <li class="optional-nav-link">
+                    <a href="{{ url_for('contact') }}">Contact</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
 
 </nav>
 
@@ -87,7 +123,7 @@
 
     <div class="travel-slider">
 
-        <div class="travel-card">
+        <div class="travel-card umrah-card">
 
             <h3>
  
@@ -107,7 +143,7 @@
 
         </div>
 
-        <div class="travel-card">
+        <div class="travel-card hajj-card">
 
             <h3>
 
@@ -127,7 +163,7 @@
 
         </div>
 
-        <div class="travel-card">
+        <div class="travel-card holidays-card">
 
             <h3>
  
@@ -147,7 +183,7 @@
 
         </div>
 
-        <div class="travel-card">
+        <div class="travel-card ziyarats-card">
 
             <h3>
  
@@ -308,7 +344,285 @@ Pin - 753011
 
 </footer>
 
-<section class="wave"></section>
+<!-- Floating Call Button -->
+
+<a href="tel:+919078784550"
+   class="floating-call"
+   aria-label="Call Skyview Travels">
+
+    <i class="fa-solid fa-phone"></i>
+
+    <span>Call Us</span>
+
+</a>
+
+<script>
+
+const slider = document.querySelector(".travel-slider");
+
+let currentCard = 0;
+let autoSlideInterval = null;
+
+
+/* ==========================
+   AUTO SLIDE
+========================== */
+
+function autoSlide() {
+
+    // Autoplay only works on mobile
+    if (window.innerWidth > 768) {
+        return;
+    }
+
+    const cards =
+        slider.querySelectorAll(".travel-card");
+
+    currentCard++;
+
+    // Go back to the first card
+    if (currentCard >= cards.length) {
+        currentCard = 0;
+    }
+
+    const card = cards[currentCard];
+
+    const scrollPosition =
+        card.offsetLeft - slider.offsetLeft;
+
+    slider.scrollTo({
+        left: scrollPosition,
+        behavior: "smooth"
+    });
+}
+
+
+/* ==========================
+   START AUTOPLAY
+========================== */
+
+function startAutoSlide() {
+
+    if (autoSlideInterval === null) {
+
+        autoSlideInterval =
+            setInterval(autoSlide, 5500);
+
+    }
+}
+
+
+/* ==========================
+   STOP AUTOPLAY
+========================== */
+
+function stopAutoSlide() {
+
+    if (autoSlideInterval !== null) {
+
+        clearInterval(autoSlideInterval);
+
+        autoSlideInterval = null;
+    }
+}
+
+
+/* ==========================
+   VISIBILITY OBSERVER
+========================== */
+
+const observer =
+    new IntersectionObserver(function(entries) {
+
+        if (entries[0].isIntersecting) {
+
+            startAutoSlide();
+
+        } else {
+
+            stopAutoSlide();
+
+        }
+
+    }, {
+        threshold: 0.5
+    });
+
+
+observer.observe(slider);
+
+</script>
+
+<script>
+
+
+/* ==========================
+   ADAPTIVE NAVIGATION
+========================== */
+
+const navLinks = document.querySelector(".nav-links");
+
+const priorityLinks =
+    document.querySelector(".priority-links");
+
+const navOverflow =
+    document.querySelector(".nav-overflow");
+
+const overflowMenu =
+    document.querySelector(".overflow-menu");
+
+const overflowToggle =
+    document.querySelector(".nav-overflow-toggle");
+
+
+/* Store the optional links in their original order */
+
+const optionalItems =
+    Array.from(overflowMenu.children);
+
+
+/* ==========================
+   UPDATE NAVIGATION
+========================== */
+
+function updateNavigation() {
+
+    // Restore all optional links first
+    optionalItems.forEach(function(item) {
+
+        priorityLinks.appendChild(item);
+
+    });
+
+    // Temporarily show the arrow for width calculation
+    overflowToggle.hidden = false;
+
+    // Get the gap between the two navigation sections
+    const navStyle = getComputedStyle(navLinks);
+
+    const gap = parseFloat(navStyle.columnGap) || 0;
+
+
+    // Move optional links into the dropdown
+    // until the remaining links fit
+
+    while (
+        priorityLinks.scrollWidth +
+        navOverflow.offsetWidth +
+        gap >
+        navLinks.clientWidth
+    ) {
+
+        // Find the last optional link still visible
+        const lastOptionalItem =
+            [...optionalItems].reverse().find(function(item) {
+
+                return item.parentElement === priorityLinks;
+
+            });
+
+
+        // Never move the four priority links
+        if (!lastOptionalItem) {
+
+            break;
+
+        }
+
+
+        // Move the link into the dropdown
+        // prepend() preserves the original order
+
+        overflowMenu.prepend(lastOptionalItem);
+
+    }
+
+
+    // Hide the arrow if no optional links remain
+    overflowToggle.hidden = overflowMenu.children.length === 0;
+
+
+    // Close the dropdown after recalculating
+    navOverflow.classList.remove("open");
+
+    overflowToggle.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+}
+
+
+/* ==========================
+   DROPDOWN BUTTON
+========================== */
+
+overflowToggle.addEventListener("click", function() {
+
+    const isOpen =
+        navOverflow.classList.toggle("open");
+
+    overflowToggle.setAttribute(
+        "aria-expanded",
+        isOpen
+    );
+
+});
+
+
+/* ==========================
+   CLOSE DROPDOWN
+========================== */
+
+// Close when clicking outside the dropdown
+
+document.addEventListener("click", function(event) {
+
+    if (!navOverflow.contains(event.target)) {
+
+        navOverflow.classList.remove("open");
+
+        overflowToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    }
+
+});
+
+
+// Close when pressing Escape
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        navOverflow.classList.remove("open");
+
+        overflowToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    }
+
+});
+
+
+/* ==========================
+   WINDOW RESIZE
+========================== */
+
+window.addEventListener("resize", updateNavigation);
+
+
+// Run once when the page loads
+
+updateNavigation();
+
+
+</script>
 
 </body>
 

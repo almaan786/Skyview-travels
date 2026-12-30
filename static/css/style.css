@@ -21,93 +21,354 @@ body{
 
 
 /* ==========================
+   Base Template Navigation
+========================== */
+
+nav:not(.main-nav) {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    background: #0D47A1;
+
+    padding: 25px 60px;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+}
+
+nav:not(.main-nav) .logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: white;
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+    line-height: 1.1;
+
+    margin-left: -17px;
+
+}
+
+nav:not(.main-nav) .logo img {
+
+    height: 67px;
+
+    width: auto;
+
+}
+
+nav:not(.main-nav) .logo small {
+
+    display: block;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    opacity: 0.9;
+
+}
+
+nav:not(.main-nav) ul {
+
+    display: flex;
+
+    list-style: none;
+
+}
+
+nav:not(.main-nav) ul li {
+
+    margin-left: 25px;
+
+}
+
+nav:not(.main-nav) ul li a {
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+
+}
+
+nav:not(.main-nav) ul li a:hover {
+
+    color: #FFD54F;
+
+}
+
+/* ==========================
    Navigation
 ========================== */
 
-nav{
+.main-nav {
 
-    display:flex;
+    display: flex;
 
-    justify-content:space-between;
+    justify-content: space-between;
 
-    align-items:center;
+    align-items: center;
 
-    background:#0D47A1;
+    background: #0D47A1;
 
-    padding:25px 60px;
+    padding: 25px 60px;
 
-    position:sticky;
+    position: sticky;
 
-    top:0;
+    top: 0;
 
-    z-index:1000;
+    z-index: 1000;
+
 
 }
 
-.logo{
+.main-nav .logo {
 
-    display:flex;
+    display: flex;
 
-    align-items:center;
+    align-items: center;
 
-    gap:10px;
+    gap: 10px;
 
-    color:white;
+    color: white;
 
-    font-size:28px;
+    font-size: 28px;
 
-    font-weight:bold;
+    font-weight: bold;
+
+    line-height: 1.1;
+
+    margin-left: -17px;
+
+    flex-shrink: 0;
+
+}
+
+.main-nav .logo img {
+
+    height: 67px;
+
+    width: auto;
+
+}
+
+.main-nav .logo small {
+
+    display: block;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    opacity: 0.9;
+
+}
+
+
+/* ==========================
+   Navigation Links
+========================== */
+
+.main-nav .nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding-left: 30px ;
     
-    line-height:1.1;
+    padding-right: 30px ;
 
-    margin-left:-17px;
-}
-
-.logo img{
-
-    height:67px;
-
-    width:auto;
-}
-
-.logo small{
-
-    display:block;
-
-    font-size:13px;
-
-    font-weight:500;
-
-    opacity: .9;
-}
-
-nav ul{
-
-    display:flex;
-
-    list-style:none;
-}
-
-nav ul li{
-
-    margin-left:25px;
-}
-
-nav ul li a{
-
-    color:white;
-
-    text-decoration:none;
-
-    font-weight:bold;
-
-    transition:0.3s;
 
 }
 
-nav ul li a:hover{
+.main-nav .priority-links {
 
-    color:#FFD54F;
+    display: flex;
+
+    align-items: center;
+
+    list-style: none;
+
+    gap: 30px;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+.main-nav .priority-links li {
+
+    white-space: nowrap;
+
+}
+
+.main-nav .priority-links a {
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    transition: color 0.3s ease;
+
+}
+
+.main-nav .priority-links a:hover {
+
+    color: #FFD54F;
+
+}
+
+
+/* ==========================
+   Overflow Dropdown
+========================== */
+
+.main-nav .nav-overflow {
+
+    position: relative;
+
+    flex-shrink: 0;
+
+}
+
+.main-nav .nav-overflow-toggle {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: transparent;
+
+    color: white;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    padding: 8px;
+
+    margin: 0;
+
+border-radius: 0;
+box-shadow: none;
+
+}
+
+.main-nav .nav-overflow-toggle:hover {
+
+    color: #FFD54F;
+
+}
+
+.main-nav .overflow-menu {
+
+    display: none;
+
+    position: absolute;
+
+    top: 100%;
+
+    right: 0;
+
+    min-width: 160px;
+
+    list-style: none;
+
+    background: #0D47A1;
+
+    padding: 10px 0;
+
+    margin: 0;
+
+    border-top: 2px solid #FFD54F;
+
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+
+}
+
+.main-nav .nav-overflow.open .overflow-menu {
+
+    display: block;
+
+}
+
+.main-nav .overflow-menu li {
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+.main-nav .overflow-menu a {
+
+    display: block;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    padding: 10px 18px;
+
+    white-space: nowrap;
+
+}
+
+.main-nav .overflow-menu a:hover {
+
+    color: #FFD54F;
+
+    background: #083578;
+
+}
+
+.main-nav .nav-links {
+
+    min-width: 0;
+
+}
+
+.main-nav .priority-links {
+
+    flex-shrink: 0;
+
+}
+
+.main-nav .nav-overflow-toggle[hidden] {
+
+    display: none;
+
 }
 
 /* ==========================
@@ -116,7 +377,7 @@ nav ul li a:hover{
 
 .hero{
 
-    height:90vh;
+    min-height:90vh;
 
     display:flex;
 
@@ -166,9 +427,9 @@ nav ul li a:hover{
 }
 
 
-/* ==========================
-   Travel Services Carousel
-========================== */
+/* ==================================
+   Mobile First - Travel Services Carousel
+==================================*/
 
 .travel-slider{
 
@@ -203,6 +464,35 @@ nav ul li a:hover{
 
     border-top:5px solid #FFD54F;
 
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    position:relative;
+}
+
+.travel-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,.35);
+
+    border-radius:20px;
+}
+
+.travel-card h3,
+.travel-card p,
+.travel-card a{
+
+    position:relative;
+
+    z-index:1;
 }
 
 .travel-card h3{
@@ -211,8 +501,7 @@ nav ul li a:hover{
 
     margin-bottom:20px;
 
-    color:#0D47A1;
-
+    color:white;
 }
 
 .travel-card h3 i{
@@ -225,12 +514,69 @@ nav ul li a:hover{
 
 .travel-card p{
 
-    color:#555;
+    color:white;
 
     line-height:1.8;
 
     margin-bottom:25px;
 
+}
+
+
+ /*  Travel Card Backgrounds */
+
+.umrah-card{
+    background-image:url("../images/umrah-card.jpg");
+}
+
+.hajj-card{
+    background-image:url("../images/hajj-card.jpg");
+}
+
+.holidays-card{
+    background-image:url("../images/holidays-card.jpg");
+}
+
+.ziyarats-card{
+    background-image:url("../images/ziyarats-card.jpg");
+}
+
+
+/* Desktop Version - Single Row Card Arrangement */
+
+@media (min-width: 769px){
+
+    .travel-slider{
+
+        display:grid;
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap:25px;
+
+        overflow-x:visible;
+
+        scroll-snap-type:none;
+
+    }
+
+    .travel-card{
+
+        background : none;
+
+        width:auto;
+
+        flex:none;
+
+    }
+
+}
+
+@media (min-width: 1001px) {
+    .travel-slider {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
 /* ==========================
@@ -778,64 +1124,132 @@ footer{
 
 @media (max-width:768px){
 
-    nav{
 
-        padding:15px 20px;
+     /* Base Template Navigation */
 
-        flex-direction:column;
 
-        gap:15px;
+    nav:not(.main-nav) {
 
-    }
+        padding: 15px 20px;
 
-    .logo{
+        flex-direction: column;
 
-        margin-left:0;
-
-        font-size:24px;
+        gap: 15px;
 
     }
 
-    .logo img{
+    nav:not(.main-nav) .logo {
 
-        height:50px;
+        margin-left: 0;
 
-    }
-
-    .logo small{
-
-        font-size:11px;
+        font-size: 24px;
 
     }
 
-    nav ul{
+    nav:not(.main-nav) .logo img {
 
-        width:100%;
-
-        justify-content:center;
-
-        flex-wrap:wrap;
-
-        gap:12px;
+        height: 50px;
 
     }
 
-    nav ul li{
+    nav:not(.main-nav) .logo small {
 
-        margin-left:0;
+        font-size: 11px;
 
     }
 
-    nav ul li a{
+    nav:not(.main-nav) ul {
 
-        font-size:14px;
+        width: 100%;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 12px;
+
+    }
+
+    nav:not(.main-nav) ul li {
+
+        margin-left: 0;
+
+    }
+
+    nav:not(.main-nav) ul li a {
+
+        font-size: 14px;
+
+    }
+    
+    /* Navigation */
+
+    .main-nav {
+
+        padding: 15px 20px;
+
+        flex-direction: column;
+
+        gap: 15px;
+
+    }
+
+    .main-nav .logo {
+
+        margin-left: 0;
+
+        font-size: 24px;
+
+    }
+
+    .main-nav .logo img {
+
+        height: 50px;
+
+    }
+
+    .main-nav .logo small {
+
+        font-size: 11px;
+
+    }
+
+    .main-nav .nav-links {
+
+        width: 100%;
+
+        justify-content: center;
+
+        gap: 8px;
+
+        padding-left:25px;
+
+        padding-right:25px;
+
+    }
+
+    .main-nav .priority-links {
+
+        gap: 25px;
+
+    }
+
+    .main-nav .priority-links a {
+
+        font-size: 14px;
+
+    }
+
+    .main-nav .nav-overflow-toggle {
+
+        font-size: 16px;
 
     }
 
 
     .hero{
 
-        height:75vh;
+        min-height:75vh;
 
         padding:20px;
 
@@ -1040,33 +1454,74 @@ footer{
 
 @media (max-width:480px){
 
-    nav{
+    /* Base Template Navigation */
 
-        padding:12px 15px;
+nav:not(.main-nav) {
+
+    padding: 12px 15px;
+
+}
+
+nav:not(.main-nav) .logo {
+
+    font-size: 21px;
+
+}
+
+nav:not(.main-nav) .logo img {
+
+    height: 45px;
+
+}
+
+nav:not(.main-nav) ul {
+
+    gap: 8px;
+
+}
+
+nav:not(.main-nav) ul li a {
+
+    font-size: 13px;
+
+}
+    
+    /* Navigation */
+
+    .main-nav {
+
+        padding: 12px 15px;
 
     }
 
-    .logo{
+    .main-nav .logo {
 
-        font-size:21px;
-
-    }
-
-    .logo img{
-
-        height:45px;
+        font-size: 21px;
 
     }
 
-    nav ul{
+    .main-nav .logo img {
 
-        gap:8px;
+        height: 45px;
 
     }
 
-    nav ul li a{
+    .main-nav .nav-links{
+        
+         padding-left:20px;
 
-        font-size:13px;
+         padding-right:20px;
+ }
+
+    .main-nav .priority-links {
+
+        gap: 20px;
+
+    }
+
+    .main-nav .priority-links a {
+
+        font-size: 13px;
 
     }
 
@@ -1132,6 +1587,108 @@ footer{
     .holiday-card{
 
         margin:25px 10px;
+
+    }
+
+}
+
+/* ==========================
+   FLOATING CALL BUTTON
+========================== */
+
+.floating-call {
+
+    position: fixed;
+
+    bottom: 20px;
+
+    right: 20px;
+
+    z-index: 999;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 15px 23px;
+
+    background: #0D47A1;
+
+    color: #FFFFFF;
+
+    border: 2px solid #FFD54F;
+
+    border-radius: 50px;
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+}
+
+.floating-call i {
+
+    color: #FFFFFF;
+
+    font-size: 18px;
+
+}
+
+.floating-call:hover {
+
+    background: #083578;
+
+    color: #FFFFFF;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+
+}
+
+.floating-call:focus-visible {
+
+    outline: 3px solid #FFD54F;
+
+    outline-offset: 4px;
+
+}
+
+
+/* ==========================
+   MOBILE ADJUSTMENT
+========================== */
+
+@media (max-width: 480px) {
+
+    .floating-call {
+
+        bottom: 16px;
+
+        right: 14px;
+
+        padding: 13px 19px;
+
+        font-size: 15px;
+
+    }
+
+    .floating-call i {
+
+        font-size: 17px;
 
     }
 
